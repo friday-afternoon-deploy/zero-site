@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-paper font-sans text-body text-charcoal antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Focus visible : anneau orange profond */
+  :focus-visible {
+    outline: 3px solid #b34700;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .bg-orange :focus-visible,
+  .bg-ocean :focus-visible {
+    outline-color: #24160d;
+  }
+  .bg-ocean :focus-visible {
+    outline-color: #f4efe6;
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+  /* Sur fond sable, #B34700 n'atteint que 4,3:1 : on fonce légèrement l'orange profond (4,95:1). */
+  .bg-sand .text-orange-deep,
+  [class*="bg-sand/"] .text-orange-deep {
+    color: #a34000;
+  }
+  ::selection {
+    background: #ee6e00;
+    color: #24160d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

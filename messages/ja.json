@@ -1,0 +1,48 @@
+{
+  "meta": { "skip": "本文へ移動" },
+  "nav": {
+    "gamme": "製品",
+    "modularite": "モジュール",
+    "pieces": "パーツ",
+    "reprise": "下取り",
+    "engagements": "取り組み",
+    "search": "検索",
+    "cart": "カート",
+    "cartCount": "カート（{count}点）",
+    "language": "言語",
+    "region": "地域",
+    "menu": "メニューを開く",
+    "close": "メニューを閉じる",
+    "main": "メインナビゲーション",
+    "home": "ZERO ホームへ戻る"
+  },
+  "region": { "europe": "ヨーロッパ", "asie": "アジア" },
+  "footer": {
+    "products": "製品",
+    "services": "サービス",
+    "brand": "ブランド",
+    "help": "ヘルプ",
+    "madeIn": "日本で設計・製造",
+    "demo": "デモサイトです。実際の注文は行われません。"
+  },
+  "cookie": {
+    "title": "Cookie",
+    "text": "カートと設定の保存に必要な Cookie のみを使用します。同意いただいた場合、匿名でアクセス解析を行います。",
+    "accept": "同意する",
+    "refuse": "拒否する",
+    "more": "詳しく見る"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "モジュール式スマートフォン",
+      "title": "バッテリーを替えて、あとはそのまま。",
+      "subtitle": "日本で作られた、モジュール式で修理できる Android スマートフォン。",
+      "ctaPrimary": "ZERO を選ぶ",
+      "ctaSecondary": "しくみを見る"
+    },
+    "manifesto": {
+      "line1": "ゼロ：日本語で「ゼロ」。",
+      "line2": "ゴミゼロ、計画的陳腐化ゼロ、妥協ゼロ。"
+    }
+  }
+}

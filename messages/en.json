@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "gamme": "Phones",
+    "modularite": "Modularity",
+    "pieces": "Parts",
+    "reprise": "Trade-in",
+    "engagements": "Commitments",
+    "search": "Search",
+    "cart": "Cart",
+    "cartCount": "{count, plural, =0 {Cart, empty} one {Cart, # item} other {Cart, # items}}",
+    "language": "Language",
+    "region": "Region",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "main": "Main navigation",
+    "home": "ZERO, back to home"
+  },
+  "region": {
+    "europe": "Europe",
+    "asie": "Asia"
+  },
+  "footer": {
+    "products": "Products",
+    "services": "Services",
+    "brand": "Brand",
+    "help": "Help",
+    "gamme": "The range",
+    "pieces": "Spare parts",
+    "accessoires": "Accessories",
+    "cleanOceans": "ZERO x Clean Oceans",
+    "modularite": "How it works",
+    "reprise": "Trade-in programme",
+    "reparation": "Repairs",
+    "engagements": "Our commitments",
+    "about": "About us",
+    "faq": "FAQ",
+    "contact": "Contact us",
+    "legal": "Legal notice",
+    "cookies": "Cookie settings",
+    "madeIn": "Designed and made in Japan",
+    "demo": "Demonstration site: no order is actually placed."
+  },
+  "cookie": {
+    "title": "Cookies",
+    "text": "We only use the cookies needed for your cart and preferences. With your consent, we also measure traffic anonymously.",
+    "accept": "Accept",
+    "refuse": "Decline",
+    "more": "Learn more"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Modular smartphones",
+      "title": "Change the battery. Keep the rest.",
+      "subtitle": "Modular, repairable Android smartphones, made in Japan.",
+      "ctaPrimary": "Choose my ZERO",
+      "ctaSecondary": "See how it works"
+    },
+    "explode": {
+      "eyebrow": "Nothing is soldered",
+      "title": "Your phone. You can open it.",
+      "text": "Four modules can be replaced in minutes with the included tool. The rest of the phone carries on.",
+      "batterie": "Battery",
+      "ecran": "Screen",
+      "camera": "Camera",
+      "coque": "Back cover",
+      "link": "Discover modularity"
+    },
+    "proofs": {
+      "eyebrow": "In three numbers",
+      "p1n": "1",
+      "p1": "chassis for 6 models",
+      "p1d": "Parts fit across models and from one generation to the next.",
+      "p2n": "0",
+      "p2": "solder joints",
+      "p2d": "Every module is screwed or clipped in. No glue, no solder.",
+      "p3n": "70–80%",
+      "p3": "renewable energy",
+      "p3d": "in our production in Japan."
+    },
+    "range": {
+      "eyebrow": "The range",
+      "title": "Six phones, one chassis.",
+      "text": "Choose by how you use your phone. Prices from €299 to €529.",
+      "see": "See the models",
+      "models": "{count, plural, one {# model} other {# models}}"
+    },
+    "cycle": {
+      "eyebrow": "The ZERO life cycle",
+      "title": "A phone that doesn't end up in the bin.",
+      "s1": "Discover",
+      "s1d": "Compostable box, booklet seeded with kinmokusei seeds.",
+      "s2": "Use",
+      "s2d": "2 to 3-year warranty, repair tool included.",
+      "s3": "Repair",
+      "s3d": "Parts online or our repair service.",
+      "s4": "Upgrade",
+      "s4d": "New battery or camera, same chassis.",
+      "s5": "Return",
+      "s5d": "We take back your old phone for a voucher."
+    },
+    "ocean": {
+      "eyebrow": "ZERO x Clean Oceans",
+      "title": "A blue cover, born from the sea.",
+      "text": "This cover is made from recycled ocean plastic, collected with the Clean Oceans association. 100% of net proceeds go to the association.",
+      "cta": "Discover the partnership"
+    },
+    "manifesto": {
+      "line1": "ゼロ: zero in Japanese.",
+      "line2": "Zero waste, zero planned obsolescence, zero compromise."
+    },
+    "newsletter": {
+      "title": "News from ZERO, once a month.",
+      "text": "New modules, repair guides and workshop stories. No pushy advertising.",
+      "label": "Your email address",
+      "placeholder": "name@example.com",
+      "consent": "I agree to receive the ZERO newsletter. I can unsubscribe at any time.",
+      "submit": "Subscribe",
+      "success": "Thank you. You will receive the next issue (demo: no address is stored).",
+      "errorEmail": "Enter a valid email address, for example name@example.com.",
+      "errorConsent": "Tick the box to confirm your consent."
+    },
+    "screen": {
+      "eyebrow": "The screen",
+      "title": "Android, without the clutter.",
+      "text": "A calm home screen in the brand's colours. The Modules and Trade-in apps are close at hand, to keep track of your parts and give your old phone a second life."
+    }
+  }
+}
