@@ -66,7 +66,7 @@
     "proofs": {
       "eyebrow": "In three numbers",
       "p1n": "1",
-      "p1": "chassis for 6 models",
+      "p1": "chassis for 3 models",
       "p1d": "Parts fit across models and from one generation to the next.",
       "p2n": "0",
       "p2": "solder joints",
@@ -77,8 +77,8 @@
     },
     "range": {
       "eyebrow": "The range",
-      "title": "Six phones, one chassis.",
-      "text": "Choose by how you use your phone. Prices from €299 to €529.",
+      "title": "Three phones, one chassis.",
+      "text": "Choose by how you use your phone. Prices from €349 to €529.",
       "see": "See the models",
       "models": "{count, plural, one {# model} other {# models}}"
     },

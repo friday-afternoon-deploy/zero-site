@@ -67,7 +67,7 @@
     "proofs": {
       "eyebrow": "En trois chiffres",
       "p1n": "1",
-      "p1": "châssis pour 6 modèles",
+      "p1": "châssis pour 3 modèles",
       "p1d": "Les pièces passent d'un modèle à l'autre et d'une génération à la suivante.",
       "p2n": "0",
       "p2": "soudure",
@@ -78,8 +78,8 @@
     },
     "range": {
       "eyebrow": "La gamme",
-      "title": "Six téléphones, un seul châssis.",
-      "text": "Choisissez selon votre usage. Les prix vont de 299 à 529 €.",
+      "title": "Trois téléphones, un seul châssis.",
+      "text": "Choisissez selon votre usage. Les prix vont de 349 à 529 €.",
       "see": "Voir les modèles",
       "models": "{count, plural, one {# modèle} other {# modèles}}"
     },

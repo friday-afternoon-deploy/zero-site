@@ -28,7 +28,7 @@ export default function PiecesPage() {
           <SectionTitle
             id="all-modules"
             eyebrow="Disponibles pour tous les modèles"
-            title="Quatre modules, six téléphones."
+            title="Quatre modules, trois téléphones."
           />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {MODULE_ORDER.map((m) => (

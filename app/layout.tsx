@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     template: "%s · ZERO ゼロ",
   },
   description:
-    "Des smartphones Android modulables, réparables et fabriqués au Japon. Changez la batterie, gardez le reste. De 299 à 529 €.",
+    "Des smartphones Android modulables, réparables et fabriqués au Japon. Changez la batterie, gardez le reste. De 349 à 529 €.",
   openGraph: {
     type: "website",
     siteName: "ZERO ゼロ",

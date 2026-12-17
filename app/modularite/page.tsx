@@ -47,7 +47,7 @@ export default function ModularitePage() {
             <SectionTitle
               id="chassis-title"
               eyebrow="Le châssis unique"
-              title="Un seul châssis pour six modèles."
+              title="Un seul châssis pour trois modèles."
             >
               <p>
                 Tous les ZERO partagent la même structure. Les modules s&apos;y vissent et s&apos;y

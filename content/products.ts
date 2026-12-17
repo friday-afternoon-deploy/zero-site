@@ -66,7 +66,7 @@ const baseSpecs = (): Product["specs"] => [
 const commonFaq = [
   {
     q: "Les pièces seront-elles compatibles avec le prochain modèle ?",
-    a: "Oui. Les six modèles partagent le même châssis, et nous concevons les nouvelles pièces pour qu'elles restent compatibles d'une génération à l'autre.",
+    a: "Oui. Tous les modèles partagent le même châssis, et nous concevons les nouvelles pièces pour qu'elles restent compatibles d'une génération à l'autre.",
   },
   {
     q: "Faut-il un outil spécial pour changer un module ?",
@@ -117,34 +117,6 @@ export const products: Product[] = [
     faq: [...commonFaq],
   },
   {
-    slug: "zero-asia",
-    name: "Zero Asia",
-    audience: "professionnels",
-    usage: "Professionnels exigeants",
-    finishes: [{ id: "anthracite", name: "Anthracite mat, design classique", color: "#3A3A3A" }],
-    price: 429,
-    tagline: "Puissance et autonomie équilibrées pour le haut de gamme asiatique.",
-    design: "Classique",
-    description:
-      "Un téléphone de travail fiable, assez puissant pour vos outils, assez endurant pour vos déplacements.",
-    specs: baseSpecs(),
-    faq: commonFaq,
-  },
-  {
-    slug: "zero-pro-asia",
-    name: "Zero Pro Asia",
-    audience: "professionnels",
-    usage: "Professionnels",
-    finishes: [{ id: "anthracite", name: "Anthracite mat", color: "#3A3A3A" }],
-    price: 349,
-    tagline: "La plus grande autonomie de la gamme, pour travailler toute la journée.",
-    design: "Classique",
-    description:
-      "Pensé pour tenir plusieurs jours loin d'une prise. Et quand la batterie s'use, vous la changez en cinq minutes.",
-    specs: baseSpecs(),
-    faq: commonFaq,
-  },
-  {
     slug: "zero-base",
     name: "Zero Base",
     audience: "grand-public",
@@ -155,20 +127,6 @@ export const products: Product[] = [
     design: "Sport",
     description:
       "Tout ce qu'il faut au quotidien. Plus tard, changez la caméra ou la batterie : le reste du téléphone continue.",
-    specs: baseSpecs(),
-    faq: commonFaq,
-  },
-  {
-    slug: "zero-base-asia",
-    name: "Zero Base Asia",
-    audience: "grand-public",
-    usage: "Grand public",
-    finishes: [{ id: "sable", name: "Composite recyclé sable", color: "#E4DCCB" }],
-    price: 299,
-    tagline: "La porte d'entrée dans l'univers ZERO, notre modèle le plus vendu.",
-    design: "Classique",
-    description:
-      "Le même châssis que toute la gamme, au prix le plus doux. Un premier ZERO que vous pourrez garder longtemps.",
     specs: baseSpecs(),
     faq: commonFaq,
   },

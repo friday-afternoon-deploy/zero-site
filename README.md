@@ -81,7 +81,7 @@ reste dessinée en SVG (`components/PhoneArt.tsx`).
 ## Prix
 
 Chaque modèle a un seul prix en euros, TVA incluse (`price` dans `content/products.ts`). Le site ne distingue
-pas de marchés : les six modèles sont présentés ensemble.
+pas de marchés : les trois modèles sont présentés ensemble.
 
 ## Accessibilité et couleurs
 

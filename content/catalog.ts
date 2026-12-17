@@ -155,7 +155,7 @@ export const faq: { topic: string; items: FaqItem[] }[] = [
     items: [
       {
         q: "Une pièce d'un modèle va-t-elle sur un autre ?",
-        a: "Les six modèles partagent un seul châssis. L'outil « Trouver ma pièce » vous indique la pièce exacte pour votre modèle.",
+        a: "Tous les modèles partagent un seul châssis. L'outil « Trouver ma pièce » vous indique la pièce exacte pour votre modèle.",
       },
       {
         q: "Les pièces resteront-elles compatibles avec les futurs modèles ?",

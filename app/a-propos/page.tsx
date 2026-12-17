@@ -35,24 +35,14 @@ const values = [
 const figures = [
   ["+59 %", "de ventes au-delà de nos prévisions la première année"],
   ["1er", "bénéfice du marché à notre lancement"],
-  ["70 %", "de nos ventes réalisées en Asie"],
-  ["6", "modèles sur un seul châssis"],
+  ["3", "modèles sur un seul châssis"],
 ];
 
 const choices = [
-  [
-    "Commencer petit",
-    "Deux modèles au lancement, en Europe seulement.",
-    "La sobriété vaut aussi pour la gestion.",
-  ],
-  [
-    "Aller là où le marché grandit",
-    "Entrée rapide en Asie, devenue notre premier marché.",
-    "Une marque japonaise, pensée pour l'Asie.",
-  ],
+  ["Commencer petit", "Deux modèles au lancement.", "La sobriété vaut aussi pour la gestion."],
   [
     "Ouvrir à tous",
-    "Lancement de Zero Base et Zero Base Asia, nos meilleures ventes.",
+    "Lancement du Zero Base, notre modèle le plus accessible.",
     "La durabilité n'est pas un luxe.",
   ],
   [
@@ -67,7 +57,7 @@ const choices = [
   ],
   [
     "Refuser la guerre des prix",
-    "Prix tenus quand les concurrents bradaient, relevés en Europe.",
+    "Prix tenus quand les concurrents bradaient.",
     "Un prix juste, jamais sacrifié.",
   ],
   [
@@ -152,7 +142,7 @@ export default function AboutPage() {
         <Container>
           <SectionTitle id="values" eyebrow="Valeurs" title="Quatre valeurs, quatre preuves.">
             <p>
-              Ni la marque la moins chère, ni la plus luxueuse : le juste prix, de 299 à 529 €, et
+              Ni la marque la moins chère, ni la plus luxueuse : le juste prix, de 349 à 529 €, et
               une durée de vie bien supérieure.
             </p>
           </SectionTitle>
@@ -180,7 +170,7 @@ export default function AboutPage() {
               marque crédible.
             </p>
           </SectionTitle>
-          <dl className="mt-10 grid gap-6 rounded-card bg-sand p-6 sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
+          <dl className="mt-10 grid gap-6 rounded-card bg-sand p-6 sm:grid-cols-3 lg:p-8">
             {figures.map(([n, label]) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
