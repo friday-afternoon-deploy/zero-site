@@ -5,7 +5,8 @@ import { Check } from "lucide-react";
 import { useState } from "react";
 import { FinishPhoto } from "./FinishPhoto";
 import { Button, Eyebrow, FinishDot, cx } from "./ui";
-import { formatPrice, type Finish, type Product } from "@/content/products";
+import { formatPrice, REGIONS, type Finish, type Product, type Region } from "@/content/products";
+import { useRegion } from "@/lib/region";
 import { useCart } from "@/lib/cart";
 import { images, profileImages } from "@/content/images";
 
@@ -107,6 +108,8 @@ function Gallery({ product, finish }: { product: Product; finish: Finish }) {
 
 export function ProductBuy({ product }: { product: Product }) {
   const { add } = useCart();
+  const { region } = useRegion();
+  const other: Region = region === "europe" ? "asie" : "europe";
   const [finishId, setFinishId] = useState(product.finishes[0].id);
   const [added, setAdded] = useState(false);
   const finish = product.finishes.find((f) => f.id === finishId) ?? product.finishes[0];
@@ -118,6 +121,7 @@ export function ProductBuy({ product }: { product: Product }) {
       name: product.name,
       detail: finish.name,
       price: product.price,
+      asiaPriceEur: product.asiaPriceEur,
       href: `/gamme/${product.slug}`,
     });
     setAdded(true);
@@ -164,9 +168,12 @@ export function ProductBuy({ product }: { product: Product }) {
 
         <div className="mt-8 border-t border-line pt-6">
           <p className="font-display text-display-lg font-black text-ink">
-            {formatPrice(product.price)}
+            {formatPrice(product.price, region, product.asiaPriceEur)}
           </p>
-          <p className="mt-1 text-small text-muted">TVA incluse</p>
+          <p className="mt-1 text-small text-muted">
+            {REGIONS[region].priceNote} · {REGIONS[other].label} :{" "}
+            {formatPrice(product.price, other, product.asiaPriceEur)}
+          </p>
           <Button className="mt-6 w-full" onClick={onAdd}>
             Ajouter au panier
           </Button>

@@ -78,10 +78,15 @@ reste dessinée en SVG (`components/PhoneArt.tsx`).
 4. Pour traduire une page qui n'utilise pas encore les traductions, remplacez ses textes par
    `const t = await getTranslations("maPage")` et ajoutez les clés dans chaque fichier `messages/*.json`.
 
-## Prix
+## Régions et prix
 
-Chaque modèle a un seul prix en euros, TVA incluse (`price` dans `content/products.ts`). Le site ne distingue
-pas de marchés : les trois modèles sont présentés ensemble.
+Le sélecteur de région (en-tête) choisit la devise : **Europe en euros**, **Asie en dollars américains**.
+Les trois modèles sont proposés dans les deux régions. Le choix est mémorisé dans le navigateur (`zero-region`).
+
+- `price` (dans `content/products.ts`) : prix en Europe, en euros TVA incluse.
+- `asiaPriceEur` (facultatif) : prix de référence en Asie, en euros, s'il diffère (Zero Top : 479 €).
+- `EUR_TO_USD` : taux de conversion euro → dollar (actuellement 1,17). Les prix en Asie sont calculés à partir
+  du prix de référence et arrondis au dollar. Changez le taux à cet endroit et tout le site suit, panier compris.
 
 ## Accessibilité et couleurs
 
@@ -102,4 +107,4 @@ La police japonaise complète n'est chargée que pour la version japonaise.
 
 Aucun paiement, aucun envoi : le tunnel `/commande` se termine sur `/commande/confirmation`, clairement indiquée
 comme démonstration. Les formulaires (lettre d'information, reprise, contact) valident les champs puis affichent un
-message, sans rien enregistrer. Le panier et le choix des cookies restent dans le navigateur.
+message, sans rien enregistrer. Le panier, la région et le choix des cookies restent dans le navigateur.

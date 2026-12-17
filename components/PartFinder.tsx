@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { Check, Clock } from "lucide-react";
 import { useId, useState } from "react";
 import { ModuleIcon } from "./ModuleIcon";
-import { Button, cx, formatPriceOrSoon } from "./ui";
+import { Button, cx } from "./ui";
+import { Price } from "./Price";
 import { MODULE_ORDER, MODULES, parts } from "@/content/catalog";
 import { products, type ModuleId } from "@/content/products";
 import { useCart } from "@/lib/cart";
@@ -106,7 +107,7 @@ export function PartFinder() {
                 Compatible : {product.name} (châssis unique ZERO)
               </p>
               <p className="mt-6 font-display text-display-sm font-bold text-ink">
-                {formatPriceOrSoon(part.price)}
+                <Price eur={part.price} />
               </p>
               <p className="mt-3 flex items-center gap-2 text-charcoal">
                 <Clock size={18} strokeWidth={1.5} aria-hidden /> Remplacement :{" "}

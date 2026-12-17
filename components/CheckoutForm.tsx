@@ -1,8 +1,9 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { Button, ButtonLink, DemoNotice, formatPriceOrSoon } from "./ui";
-import { formatPrice } from "@/content/products";
+import { Button, ButtonLink, DemoNotice } from "./ui";
+import { formatMoney } from "@/content/products";
+import { useRegion } from "@/lib/region";
 import { useCart } from "@/lib/cart";
 
 const FIELDS = [
@@ -19,7 +20,8 @@ type Key = (typeof FIELDS)[number]["k"];
 export function CheckoutForm() {
   const id = useId();
   const router = useRouter();
-  const { items, total, hydrated, clear, hasUnknownPrice } = useCart();
+  const { items, total, currency, hydrated, clear, hasUnknownPrice } = useCart();
+  const { formatLine } = useRegion();
   const [values, setValues] = useState<Record<Key, string>>({
     firstName: "",
     lastName: "",
@@ -129,15 +131,13 @@ export function CheckoutForm() {
               <span>
                 {i.qty} × {i.name}
               </span>
-              <span>
-                {i.price === null ? formatPriceOrSoon(null) : formatPrice(i.price * i.qty)}
-              </span>
+              <span>{formatLine(i.price, i.qty, i.asiaPriceEur)}</span>
             </li>
           ))}
         </ul>
         <p className="mt-4 flex justify-between border-t border-line pt-4 font-display text-display-sm font-bold text-ink">
           <span>Total TTC</span>
-          <span>{formatPrice(total)}</span>
+          <span>{formatMoney(total, currency)}</span>
         </p>
         {hasUnknownPrice && (
           <p className="mt-2 text-small text-muted">Hors articles dont le prix est à venir.</p>

@@ -4,6 +4,8 @@
  * Ne jamais inventer de chiffres.
  */
 
+export type Region = "europe" | "asie";
+export type Currency = "EUR" | "USD";
 export type Audience = "grand-public" | "professionnels" | "passionnes";
 export type ModuleId = "batterie" | "ecran" | "camera" | "coque";
 
@@ -22,8 +24,10 @@ export type Product = {
   audience: Audience;
   usage: string;
   finishes: Finish[];
-  /** Prix en euros, TVA incluse. */
+  /** Prix en Europe, en euros, TVA incluse. */
   price: number;
+  /** Prix de référence en Asie, en euros, s'il diffère du prix européen (converti en dollars à l'affichage). */
+  asiaPriceEur?: number;
   tagline: string;
   design: "Sport" | "Avant-garde" | "Classique";
   description: string;
@@ -109,6 +113,7 @@ export const products: Product[] = [
       },
     ],
     price: 529,
+    asiaPriceEur: 479,
     tagline: "Notre modèle le plus puissant, au design avant-garde.",
     design: "Avant-garde",
     description:
@@ -136,10 +141,33 @@ export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
 }
 
-export function formatPrice(value: number) {
-  return new Intl.NumberFormat("fr-FR", {
+export const REGIONS: Record<Region, { label: string; currency: Currency; priceNote: string }> = {
+  europe: { label: "Europe", currency: "EUR", priceNote: "Prix Europe, TVA incluse" },
+  asie: { label: "Asie", currency: "USD", priceNote: "Prix Asie, en dollars américains" },
+};
+
+/**
+ * Taux de conversion euro → dollar américain, utilisé pour tous les prix en Asie.
+ * Mettez-le à jour ici : tout le site suit.
+ */
+export const EUR_TO_USD = 1.17;
+
+/** Montant à afficher dans la région choisie (euros en Europe, dollars arrondis à l'unité en Asie). */
+export function regionalPrice(eur: number, region: Region, asiaPriceEur?: number) {
+  return region === "asie" ? Math.round((asiaPriceEur ?? eur) * EUR_TO_USD) : eur;
+}
+
+export function formatMoney(amount: number, currency: Currency = "EUR") {
+  const digits = Number.isInteger(amount) ? 0 : 2;
+  return new Intl.NumberFormat(currency === "USD" ? "en-US" : "fr-FR", {
     style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: 0,
-  }).format(value);
+    currency,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(amount);
+}
+
+/** Prix formaté dans la région choisie (Europe par défaut). */
+export function formatPrice(eur: number, region: Region = "europe", asiaPriceEur?: number) {
+  return formatMoney(regionalPrice(eur, region, asiaPriceEur), REGIONS[region].currency);
 }

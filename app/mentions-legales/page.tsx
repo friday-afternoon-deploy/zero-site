@@ -26,9 +26,9 @@ export default function LegalPage() {
             Confidentialité
           </h2>
           <p>
-            Le panier et la langue choisie sont enregistrés uniquement dans votre navigateur
-            (stockage local et cookie de langue). Aucune donnée n&apos;est transmise à un serveur
-            dans cette démonstration.
+            Le panier, la région et la langue choisies sont enregistrés uniquement dans votre
+            navigateur (stockage local et cookie de langue). Aucune donnée n&apos;est transmise à un
+            serveur dans cette démonstration.
           </p>
           <h2 id="cookies" className={h2}>
             Cookies
@@ -37,8 +37,8 @@ export default function LegalPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>NEXT_LOCALE : langue choisie (1 an).</li>
             <li>
-              zero-cart, zero-cookie-consent : panier et choix concernant les cookies (stockage
-              local).
+              zero-cart, zero-region, zero-cookie-consent : panier, région et choix concernant les
+              cookies (stockage local).
             </li>
           </ul>
           <p>

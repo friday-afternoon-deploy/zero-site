@@ -15,7 +15,8 @@
     "menu": "Open menu",
     "close": "Close menu",
     "main": "Main navigation",
-    "home": "ZERO, back to home"
+    "home": "ZERO, back to home",
+    "region": "Region"
   },
   "footer": {
     "products": "Products",
@@ -78,7 +79,7 @@
     "range": {
       "eyebrow": "The range",
       "title": "Three phones, one chassis.",
-      "text": "Choose by how you use your phone. Prices from €349 to €529.",
+      "text": "Choose by how you use your phone. Prices are shown in euros for Europe and in dollars for Asia.",
       "see": "See the models",
       "models": "{count, plural, one {# model} other {# models}}"
     },
@@ -122,5 +123,9 @@
       "title": "Android, without the clutter.",
       "text": "A calm home screen in the brand's colours. The Modules and Trade-in apps are close at hand, to keep track of your parts and give your old phone a second life."
     }
+  },
+  "region": {
+    "europe": "Europe · €",
+    "asie": "Asia · $"
   }
 }

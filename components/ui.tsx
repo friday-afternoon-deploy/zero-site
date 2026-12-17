@@ -172,13 +172,3 @@ export function DemoNotice({ children }: { children: ReactNode }) {
     </p>
   );
 }
-
-/** Prix formaté, ou « Prix à venir » si le prix n'est pas encore fixé. */
-export function formatPriceOrSoon(value: number | null) {
-  if (value === null) return "Prix à venir";
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: 2,
-  }).format(value);
-}

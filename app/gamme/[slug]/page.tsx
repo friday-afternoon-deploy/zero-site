@@ -8,7 +8,8 @@ import { ProductBuy } from "@/components/ProductBuy";
 import { ProductCard } from "@/components/ProductCard";
 import { Container, SectionTitle, TextLink } from "@/components/ui";
 import { MODULE_ORDER, MODULES } from "@/content/catalog";
-import { formatPrice, getProduct, products } from "@/content/products";
+import { Price } from "@/components/Price";
+import { getProduct, products, regionalPrice } from "@/content/products";
 import { SITE_URL } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,13 +49,19 @@ export default async function ProductPage({ params }: Props) {
     color: product.finishes.map((f) => f.name).join(", "),
     url: `${SITE_URL}/gamme/${product.slug}`,
     countryOfOrigin: "JP",
-    offers: {
+    offers: [
+      { price: product.price, priceCurrency: "EUR", areaServed: "Europe" },
+      {
+        price: regionalPrice(product.price, "asie", product.asiaPriceEur),
+        priceCurrency: "USD",
+        areaServed: "Asia",
+      },
+    ].map((o) => ({
       "@type": "Offer",
-      price: product.price,
-      priceCurrency: "EUR",
+      ...o,
       availability: "https://schema.org/InStock",
       url: `${SITE_URL}/gamme/${product.slug}`,
-    },
+    })),
   };
 
   return (
@@ -273,7 +280,10 @@ export default async function ProductPage({ params }: Props) {
               <tbody>
                 {[
                   ["Usage", (p: typeof product) => p.usage],
-                  ["Prix", (p: typeof product) => formatPrice(p.price)],
+                  [
+                    "Prix",
+                    (p: typeof product) => <Price eur={p.price} asiaPriceEur={p.asiaPriceEur} />,
+                  ],
                   ["Point fort", (p: typeof product) => p.tagline],
                   ["Finition", (p: typeof product) => p.finishes[0].name],
                   ["Châssis", () => "Châssis unique ZERO"],

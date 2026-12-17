@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { ButtonLink, formatPriceOrSoon } from "./ui";
-import { formatPrice } from "@/content/products";
+import { ButtonLink } from "./ui";
+import { formatMoney } from "@/content/products";
+import { useRegion } from "@/lib/region";
 import { useCart } from "@/lib/cart";
 
 export function CartView() {
-  const { items, setQty, remove, total, hasUnknownPrice, hydrated, count } = useCart();
+  const { items, setQty, remove, total, currency, hasUnknownPrice, hydrated, count } = useCart();
+  const { format, formatLine } = useRegion();
 
   if (!hydrated)
     return (
@@ -55,7 +57,7 @@ export function CartView() {
               </Link>
               {item.detail && <p className="text-small text-muted">{item.detail}</p>}
               <p className="mt-1 text-[0.95rem] text-charcoal">
-                Prix unitaire : {formatPriceOrSoon(item.price)}
+                Prix unitaire : {format(item.price, item.asiaPriceEur)}
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -87,7 +89,7 @@ export function CartView() {
                 </button>
               </div>
               <p className="w-24 text-right font-semibold text-ink">
-                {item.price === null ? "Prix à venir" : formatPrice(item.price * item.qty)}
+                {formatLine(item.price, item.qty, item.asiaPriceEur)}
               </p>
               <button
                 type="button"
@@ -115,7 +117,7 @@ export function CartView() {
           </div>
           <div className="flex justify-between border-t border-line pt-3 font-display text-display-sm font-bold text-ink">
             <dt>Total TTC</dt>
-            <dd data-testid="cart-total">{formatPrice(total)}</dd>
+            <dd data-testid="cart-total">{formatMoney(total, currency)}</dd>
           </div>
         </dl>
         {hasUnknownPrice && (

@@ -142,8 +142,8 @@ export default function AboutPage() {
         <Container>
           <SectionTitle id="values" eyebrow="Valeurs" title="Quatre valeurs, quatre preuves.">
             <p>
-              Ni la marque la moins chère, ni la plus luxueuse : le juste prix, de 349 à 529 €, et
-              une durée de vie bien supérieure.
+              Ni la marque la moins chère, ni la plus luxueuse : le juste prix, de 349 à 529 € en
+              Europe, et une durée de vie bien supérieure.
             </p>
           </SectionTitle>
           <dl className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">

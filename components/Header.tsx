@@ -8,6 +8,8 @@ import { LogoHorizontal } from "./Logo";
 import { SearchButton } from "./SearchDialog";
 import { cx } from "./ui";
 import { useCart } from "@/lib/cart";
+import { useRegion } from "@/lib/region";
+import type { Region } from "@/content/products";
 import { LOCALE_COOKIE, localeNames, locales, type Locale } from "@/i18n/config";
 
 const NAV = [
@@ -22,6 +24,7 @@ function Selectors({ idPrefix, className }: { idPrefix: string; className?: stri
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
+  const { region, setRegion } = useRegion();
 
   const changeLocale = (l: Locale) => {
     document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
@@ -33,6 +36,18 @@ function Selectors({ idPrefix, className }: { idPrefix: string; className?: stri
 
   return (
     <div className={cx("flex items-center gap-2", className)}>
+      <label htmlFor={`${idPrefix}-region`} className="sr-only">
+        {t("nav.region")}
+      </label>
+      <select
+        id={`${idPrefix}-region`}
+        value={region}
+        onChange={(e) => setRegion(e.target.value as Region)}
+        className={selectClass}
+      >
+        <option value="europe">{t("region.europe")}</option>
+        <option value="asie">{t("region.asie")}</option>
+      </select>
       <label htmlFor={`${idPrefix}-lang`} className="sr-only">
         {t("nav.language")}
       </label>

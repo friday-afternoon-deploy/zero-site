@@ -16,7 +16,8 @@
     "menu": "Ouvrir le menu",
     "close": "Fermer le menu",
     "main": "Navigation principale",
-    "home": "ZERO, retour à l'accueil"
+    "home": "ZERO, retour à l'accueil",
+    "region": "Région"
   },
   "footer": {
     "products": "Produits",
@@ -79,7 +80,7 @@
     "range": {
       "eyebrow": "La gamme",
       "title": "Trois téléphones, un seul châssis.",
-      "text": "Choisissez selon votre usage. Les prix vont de 349 à 529 €.",
+      "text": "Choisissez selon votre usage. Les prix s'affichent en euros pour l'Europe, en dollars pour l'Asie.",
       "see": "Voir les modèles",
       "models": "{count, plural, one {# modèle} other {# modèles}}"
     },
@@ -123,5 +124,9 @@
       "title": "Android, sans le superflu.",
       "text": "Un écran d'accueil sobre, aux couleurs de la marque. Les applications Modules et Reprise sont à portée de main pour suivre vos pièces et préparer la seconde vie de votre ancien téléphone."
     }
+  },
+  "region": {
+    "europe": "Europe · €",
+    "asie": "Asie · $"
   }
 }

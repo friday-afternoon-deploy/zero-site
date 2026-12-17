@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { FinishPhoto } from "./FinishPhoto";
 import { FinishDot } from "./ui";
-import { formatPrice, type Product } from "@/content/products";
+import { Price } from "./Price";
+import type { Product } from "@/content/products";
 
 export function ProductCard({
   product,
@@ -35,7 +36,7 @@ export function ProductCard({
         <div className="mt-auto flex items-end justify-between gap-4 pt-6">
           <p>
             <span className="font-display text-display-sm font-bold text-ink">
-              {formatPrice(product.price)}
+              <Price eur={product.price} asiaPriceEur={product.asiaPriceEur} />
             </span>
           </p>
           <Link
