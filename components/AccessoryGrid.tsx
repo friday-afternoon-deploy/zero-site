@@ -1,7 +1,7 @@
 "use client";
 import { Cable, Check, Shield, Wrench } from "lucide-react";
 import { useState } from "react";
-import { Button, formatOrTbc } from "./ui";
+import { Button, formatPriceOrSoon } from "./ui";
 import { accessories } from "@/content/catalog";
 import { useCart } from "@/lib/cart";
 
@@ -35,7 +35,7 @@ export function AccessoryGrid() {
               <h2 className="mt-2 font-display text-display-sm font-bold text-ink">{a.name}</h2>
               <p className="mt-2 text-[0.95rem] text-charcoal">{a.description}</p>
               <p className="mt-2 text-small text-muted">Matière : {a.material}</p>
-              <p className="mt-4 font-semibold text-ink">{formatOrTbc(a.price)}</p>
+              <p className="mt-4 font-semibold text-ink">{formatPriceOrSoon(a.price)}</p>
               <Button
                 variant="outline"
                 className="mt-auto w-full"

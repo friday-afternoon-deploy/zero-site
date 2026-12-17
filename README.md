@@ -32,23 +32,24 @@ d'environnement `NEXT_PUBLIC_SITE_URL` (par défaut `https://www.zero-modular.ex
 
 ## Où modifier quoi
 
-| Je veux changer…                                                                      | Fichier                                                                                                                     |
-| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Modèles, prix, finitions, phrases clés, fiche technique, FAQ d'un modèle              | `content/products.ts`                                                                                                       |
-| Textes des publics (Grand public, Professionnels, Passionnés) et arguments par région | `content/products.ts` (`AUDIENCES`, `REGIONS`)                                                                              |
-| Pièces détachées (prix), modules, accessoires, tutoriels, FAQ générale, équipe        | `content/catalog.ts`                                                                                                        |
-| Photos de la marque                                                                   | `content/images.ts` + fichiers dans `public/images/`                                                                        |
-| Pages listées dans la recherche et le sitemap                                         | `content/site.ts`                                                                                                           |
-| Textes de la navigation, du pied de page, du bandeau cookies et de l'accueil          | `messages/fr.json`, `messages/en.json`, `messages/ja.json`                                                                  |
-| Textes des autres pages                                                               | directement dans `app/<page>/page.tsx`                                                                                      |
-| Couleurs, polices, échelle typographique                                              | `tailwind.config.ts` (design tokens) et `app/globals.css`                                                                   |
-| Logo                                                                                  | `components/Logo.tsx`, puis `node scripts/build-logos.mjs` pour régénérer `public/brand/*.svg` et le favicon `app/icon.svg` |
+| Je veux changer…                                                               | Fichier                                                                                                                     |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Modèles, prix, finitions, phrases clés, fiche technique, FAQ d'un modèle       | `content/products.ts`                                                                                                       |
+| Textes des publics (Grand public, Professionnels, Passionnés)                  | `content/products.ts` (`AUDIENCES`)                                                                                         |
+| Pièces détachées (prix), modules, accessoires, tutoriels, FAQ générale, équipe | `content/catalog.ts`                                                                                                        |
+| Photos de la marque                                                            | `content/images.ts` + fichiers dans `public/images/`                                                                        |
+| Pages listées dans la recherche et le sitemap                                  | `content/site.ts`                                                                                                           |
+| Textes de la navigation, du pied de page, du bandeau cookies et de l'accueil   | `messages/fr.json`, `messages/en.json`, `messages/ja.json`                                                                  |
+| Textes des autres pages                                                        | directement dans `app/<page>/page.tsx`                                                                                      |
+| Couleurs, polices, échelle typographique                                       | `tailwind.config.ts` (design tokens) et `app/globals.css`                                                                   |
+| Logo                                                                           | `components/Logo.tsx`, puis `node scripts/build-logos.mjs` pour régénérer `public/brand/*.svg` et le favicon `app/icon.svg` |
 
 ### Données inconnues
 
-Toute donnée non fournie vaut `"[à compléter]"` (ou `null` pour un prix). Elle s'affiche discrètement sur le site
-dans une petite étiquette sable. Il suffit de remplacer la valeur dans `content/` pour qu'elle apparaisse.
-Un prix à `null` peut être ajouté au panier, mais il n'est pas compté dans le total (le panier le signale).
+Une donnée non fournie reste vide (`null`, ou champ absent) et n'est pas affichée : une ligne de fiche technique
+inconnue est masquée, la garantie affiche « 2 à 3 ans selon le modèle », un rôle d'équipe absent n'apparaît pas.
+Il suffit de renseigner la valeur dans `content/` pour qu'elle apparaisse. Un prix à `null` s'affiche « Prix à
+venir » : l'article peut être ajouté au panier, mais il n'est pas compté dans le total (le panier le signale).
 
 ### Ajouter les photos
 
@@ -77,10 +78,10 @@ reste dessinée en SVG (`components/PhoneArt.tsx`).
 4. Pour traduire une page qui n'utilise pas encore les traductions, remplacez ses textes par
    `const t = await getTranslations("maPage")` et ajoutez les clés dans chaque fichier `messages/*.json`.
 
-## Régions
+## Prix
 
-Le sélecteur Europe / Asie (en-tête) filtre les modèles de la page Gamme, affiche le bon prix (Zero Top :
-529 € en Europe, 479 € en Asie) et change les arguments mis en avant. Le choix est mémorisé dans `localStorage`.
+Chaque modèle a un seul prix en euros, TVA incluse (`price` dans `content/products.ts`). Le site ne distingue
+pas de marchés : les six modèles sont présentés ensemble.
 
 ## Accessibilité et couleurs
 
@@ -101,4 +102,4 @@ La police japonaise complète n'est chargée que pour la version japonaise.
 
 Aucun paiement, aucun envoi : le tunnel `/commande` se termine sur `/commande/confirmation`, clairement indiquée
 comme démonstration. Les formulaires (lettre d'information, reprise, contact) valident les champs puis affichent un
-message, sans rien enregistrer. Le panier, la région et le choix des cookies restent dans le navigateur.
+message, sans rien enregistrer. Le panier et le choix des cookies restent dans le navigateur.

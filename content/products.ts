@@ -1,11 +1,9 @@
 /**
  * La gamme ZERO. Modifiez ici les modèles, les prix et les textes.
- * Toute donnée inconnue reste "[à compléter]" : elle s'affiche discrètement sur le site.
+ * Une donnée inconnue reste vide (null ou absente) : elle n'est pas affichée sur le site.
+ * Ne jamais inventer de chiffres.
  */
 
-export const TBC = "[à compléter]";
-
-export type Region = "europe" | "asie";
 export type Audience = "grand-public" | "professionnels" | "passionnes";
 export type ModuleId = "batterie" | "ecran" | "camera" | "coque";
 
@@ -21,19 +19,18 @@ export type Finish = {
 export type Product = {
   slug: string;
   name: string;
-  markets: Region[];
   audience: Audience;
   usage: string;
   finishes: Finish[];
-  /** Prix en euros par marché. */
-  prices: Partial<Record<Region, number>>;
+  /** Prix en euros, TVA incluse. */
+  price: number;
   tagline: string;
   design: "Sport" | "Avant-garde" | "Classique";
   description: string;
-  /** Durée exacte de garantie du modèle (la marque annonce 2 à 3 ans selon le modèle). */
-  warrantyYears: string;
-  /** Fiche technique : ne jamais inventer de chiffres. */
-  specs: { label: string; value: string }[];
+  /** Durée exacte de garantie du modèle, si connue (la marque annonce 2 à 3 ans selon le modèle). */
+  warrantyYears?: string;
+  /** Fiche technique : seules les valeurs connues sont affichées. Ne jamais inventer de chiffres. */
+  specs: { label: string; value: string | null }[];
   faq: { q: string; a: string }[];
 };
 
@@ -55,34 +52,15 @@ export const AUDIENCES: Record<Audience, { label: string; promise: string; intro
   },
 };
 
-export const REGIONS: Record<Region, { label: string; pitch: string[] }> = {
-  europe: {
-    label: "Europe",
-    pitch: [
-      "Un design sobre, qui montre ce qu'il contient.",
-      "Réparable par vous, module par module.",
-      "Fabriqué au Japon avec 70 à 80 % d'énergies renouvelables.",
-    ],
-  },
-  asie: {
-    label: "Asie",
-    pitch: [
-      "Une fiabilité pensée pour durer plusieurs années.",
-      "Une autonomie qui tient la journée de travail.",
-      "Le savoir-faire japonais au juste prix.",
-    ],
-  },
-};
-
-const baseSpecs = (): { label: string; value: string }[] => [
-  { label: "Batterie", value: TBC },
-  { label: "Écran", value: TBC },
-  { label: "Caméra principale", value: TBC },
-  { label: "Processeur", value: TBC },
-  { label: "Mémoire et stockage", value: TBC },
+const baseSpecs = (): Product["specs"] => [
+  { label: "Batterie", value: null },
+  { label: "Écran", value: null },
+  { label: "Caméra principale", value: null },
+  { label: "Processeur", value: null },
+  { label: "Mémoire et stockage", value: null },
   { label: "Système", value: "Android" },
-  { label: "Résistance à l'eau et à la poussière", value: TBC },
-  { label: "Poids", value: TBC },
+  { label: "Résistance à l'eau et à la poussière", value: null },
+  { label: "Poids", value: null },
 ];
 
 const commonFaq = [
@@ -100,16 +78,14 @@ export const products: Product[] = [
   {
     slug: "zero-extreme",
     name: "Zero Extreme",
-    markets: ["europe"],
     audience: "professionnels",
     usage: "Professionnels exigeants",
     finishes: [{ id: "vert-foret", name: "Vert forêt, coque renforcée", color: "#2F5B34" }],
-    prices: { europe: 499 },
+    price: 499,
     tagline: "Grande autonomie, résiste aux chocs, à l'eau et à la poussière.",
     design: "Sport",
     description:
       "Pour les chantiers, le terrain et les journées longues. Sa coque renforcée protège les modules, et chaque pièce se remplace en quelques minutes.",
-    warrantyYears: TBC,
     specs: baseSpecs(),
     faq: [
       {
@@ -122,7 +98,6 @@ export const products: Product[] = [
   {
     slug: "zero-top",
     name: "Zero Top",
-    markets: ["europe", "asie"],
     audience: "passionnes",
     usage: "Passionnés de technologie",
     finishes: [
@@ -133,82 +108,67 @@ export const products: Product[] = [
         accent: "#C2643F",
       },
     ],
-    prices: { europe: 529, asie: 479 },
+    price: 529,
     tagline: "Notre modèle le plus puissant, au design avant-garde.",
     design: "Avant-garde",
     description:
       "Nos meilleurs composants, visibles sous la coque transparente. Et quand une génération plus rapide arrive, vous changez le module, pas le téléphone.",
-    warrantyYears: TBC,
     specs: baseSpecs(),
-    faq: [
-      {
-        q: "Pourquoi le prix est-il différent en Europe et en Asie ?",
-        a: "Le prix tient compte des frais de distribution et des taxes propres à chaque marché. Le téléphone est le même.",
-      },
-      ...commonFaq,
-    ],
+    faq: [...commonFaq],
   },
   {
     slug: "zero-asia",
     name: "Zero Asia",
-    markets: ["asie"],
     audience: "professionnels",
     usage: "Professionnels exigeants",
     finishes: [{ id: "anthracite", name: "Anthracite mat, design classique", color: "#3A3A3A" }],
-    prices: { asie: 429 },
+    price: 429,
     tagline: "Puissance et autonomie équilibrées pour le haut de gamme asiatique.",
     design: "Classique",
     description:
       "Un téléphone de travail fiable, assez puissant pour vos outils, assez endurant pour vos déplacements.",
-    warrantyYears: TBC,
     specs: baseSpecs(),
     faq: commonFaq,
   },
   {
     slug: "zero-pro-asia",
     name: "Zero Pro Asia",
-    markets: ["asie"],
     audience: "professionnels",
     usage: "Professionnels",
     finishes: [{ id: "anthracite", name: "Anthracite mat", color: "#3A3A3A" }],
-    prices: { asie: 349 },
+    price: 349,
     tagline: "La plus grande autonomie de la gamme, pour travailler toute la journée.",
     design: "Classique",
     description:
       "Pensé pour tenir plusieurs jours loin d'une prise. Et quand la batterie s'use, vous la changez en cinq minutes.",
-    warrantyYears: TBC,
     specs: baseSpecs(),
     faq: commonFaq,
   },
   {
     slug: "zero-base",
     name: "Zero Base",
-    markets: ["europe"],
     audience: "grand-public",
     usage: "Grand public",
     finishes: [{ id: "sable", name: "Composite recyclé sable", color: "#E4DCCB" }],
-    prices: { europe: 349 },
+    price: 349,
     tagline: "Un téléphone complet qui évolue module par module.",
     design: "Sport",
     description:
       "Tout ce qu'il faut au quotidien. Plus tard, changez la caméra ou la batterie : le reste du téléphone continue.",
-    warrantyYears: TBC,
     specs: baseSpecs(),
     faq: commonFaq,
   },
   {
     slug: "zero-base-asia",
     name: "Zero Base Asia",
-    markets: ["asie"],
     audience: "grand-public",
     usage: "Grand public",
     finishes: [{ id: "sable", name: "Composite recyclé sable", color: "#E4DCCB" }],
-    prices: { asie: 299 },
+    price: 299,
     tagline: "La porte d'entrée dans l'univers ZERO, notre modèle le plus vendu.",
     design: "Classique",
     description:
       "Le même châssis que toute la gamme, au prix le plus doux. Un premier ZERO que vous pourrez garder longtemps.",
-    warrantyYears: TBC,
     specs: baseSpecs(),
     faq: commonFaq,
   },
@@ -218,15 +178,7 @@ export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);
 }
 
-/** Prix affiché selon la région choisie (ou le premier marché du modèle). */
-export function priceFor(p: Product, region: Region): { price: number; region: Region } {
-  if (p.prices[region] !== undefined) return { price: p.prices[region]!, region };
-  const r = p.markets[0];
-  return { price: p.prices[r]!, region: r };
-}
-
-export function formatPrice(value: number | null | undefined) {
-  if (value === null || value === undefined) return TBC;
+export function formatPrice(value: number) {
   return new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency: "EUR",

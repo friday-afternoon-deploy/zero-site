@@ -1,6 +1,6 @@
 /**
  * Pièces détachées, accessoires, tutoriels, FAQ et équipe.
- * Les prix et durées inconnus valent `null` (affichés « [à compléter] »).
+ * Les prix inconnus valent `null` : le site affiche « Prix à venir ».
  */
 import { products, type ModuleId } from "./products";
 
@@ -48,7 +48,7 @@ export type Part = {
   price: number | null;
 };
 
-/** Une pièce par module et par modèle. Prix : [à compléter]. */
+/** Une pièce par module et par modèle. */
 export const parts: Part[] = products.flatMap((p) =>
   MODULE_ORDER.map((m) => ({
     id: `${p.slug}-${m}`,
@@ -181,7 +181,7 @@ export const faq: { topic: string; items: FaqItem[] }[] = [
     items: [
       {
         q: "Quels sont les délais de livraison ?",
-        a: "Délais : [à compléter]. Le colis est une boîte compostable, sans plastique.",
+        a: "Les délais vous sont indiqués au moment de la commande. Le colis est une boîte compostable, sans plastique.",
       },
     ],
   },
@@ -190,15 +190,16 @@ export const faq: { topic: string; items: FaqItem[] }[] = [
     items: [
       {
         q: "Puis-je retourner mon téléphone ?",
-        a: "Vous disposez d'un délai légal de rétractation de 14 jours en Europe. Conditions détaillées : [à compléter].",
+        a: "Vous disposez d'un délai légal de rétractation de 14 jours à compter de la réception.",
       },
     ],
   },
 ];
 
-export const team = [
-  { name: "Thomas Genebrier Guillet", role: "[rôle à compléter]" },
-  { name: "Veronica Zanei", role: "[rôle à compléter]" },
-  { name: "Dylan Marsigaglia", role: "[rôle à compléter]" },
-  { name: "Amine Felfel", role: "[rôle à compléter]" },
+/** Ajoutez `role` à un membre pour l'afficher sous son nom. */
+export const team: { name: string; role?: string }[] = [
+  { name: "Thomas Genebrier Guillet" },
+  { name: "Veronica Zanei" },
+  { name: "Dylan Marsigaglia" },
+  { name: "Amine Felfel" },
 ];

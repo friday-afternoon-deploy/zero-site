@@ -13,15 +13,10 @@
     "cart": "Panier",
     "cartCount": "{count, plural, =0 {Panier vide} one {Panier, # article} other {Panier, # articles}}",
     "language": "Langue",
-    "region": "Région",
     "menu": "Ouvrir le menu",
     "close": "Fermer le menu",
     "main": "Navigation principale",
     "home": "ZERO, retour à l'accueil"
-  },
-  "region": {
-    "europe": "Europe",
-    "asie": "Asie"
   },
   "footer": {
     "products": "Produits",

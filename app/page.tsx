@@ -6,7 +6,6 @@ import { ImageSlot } from "@/components/ImageSlot";
 import { FinishPhoto } from "@/components/FinishPhoto";
 import { ModuleExplode } from "@/components/ModuleExplode";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { RegionPitch } from "@/components/RegionPitch";
 import { Reveal } from "@/components/Reveal";
 import { images } from "@/content/images";
 import { AUDIENCES, products, type Audience } from "@/content/products";
@@ -123,7 +122,6 @@ export default async function HomePage() {
             >
               <p>{t("range.text")}</p>
             </SectionTitle>
-            <RegionPitch className="lg:col-span-5" />
           </div>
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {audiences.map((a, i) => {

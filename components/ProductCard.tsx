@@ -2,8 +2,7 @@
 import Link from "next/link";
 import { FinishPhoto } from "./FinishPhoto";
 import { FinishDot } from "./ui";
-import { formatPrice, priceFor, REGIONS, type Product } from "@/content/products";
-import { useRegion } from "@/lib/region";
+import { formatPrice, type Product } from "@/content/products";
 
 export function ProductCard({
   product,
@@ -12,8 +11,6 @@ export function ProductCard({
   product: Product;
   headingLevel?: "h2" | "h3";
 }) {
-  const { region } = useRegion();
-  const { price, region: priceRegion } = priceFor(product, region);
   const finish = product.finishes[0];
   const H = headingLevel;
   return (
@@ -38,11 +35,8 @@ export function ProductCard({
         <div className="mt-auto flex items-end justify-between gap-4 pt-6">
           <p>
             <span className="font-display text-display-sm font-bold text-ink">
-              {formatPrice(price)}
+              {formatPrice(product.price)}
             </span>
-            {priceRegion !== region && (
-              <span className="block text-small text-muted">Prix {REGIONS[priceRegion].label}</span>
-            )}
           </p>
           <Link
             href={`/gamme/${product.slug}`}

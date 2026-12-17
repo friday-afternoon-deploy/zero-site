@@ -4,10 +4,9 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { FinishPhoto } from "./FinishPhoto";
-import { Button, Eyebrow, FinishDot, MaybeTbc, cx } from "./ui";
-import { formatPrice, priceFor, REGIONS, type Finish, type Product } from "@/content/products";
+import { Button, Eyebrow, FinishDot, cx } from "./ui";
+import { formatPrice, type Finish, type Product } from "@/content/products";
 import { useCart } from "@/lib/cart";
-import { useRegion } from "@/lib/region";
 import { images, profileImages } from "@/content/images";
 
 const VIEWS = ["Dos", "Écran", "Profil", "Modules"] as const;
@@ -107,21 +106,18 @@ function Gallery({ product, finish }: { product: Product; finish: Finish }) {
 }
 
 export function ProductBuy({ product }: { product: Product }) {
-  const { region, setRegion } = useRegion();
   const { add } = useCart();
   const [finishId, setFinishId] = useState(product.finishes[0].id);
   const [added, setAdded] = useState(false);
   const finish = product.finishes.find((f) => f.id === finishId) ?? product.finishes[0];
-  const { price, region: priceRegion } = priceFor(product, region);
-  const available = product.markets.includes(region);
 
   const onAdd = () => {
     add({
-      id: `${product.slug}-${finish.id}-${priceRegion}`,
+      id: `${product.slug}-${finish.id}`,
       kind: "telephone",
       name: product.name,
-      detail: `${finish.name} · ${REGIONS[priceRegion].label}`,
-      price,
+      detail: finish.name,
+      price: product.price,
       href: `/gamme/${product.slug}`,
     });
     setAdded(true);
@@ -167,27 +163,10 @@ export function ProductBuy({ product }: { product: Product }) {
         </fieldset>
 
         <div className="mt-8 border-t border-line pt-6">
-          <p className="font-display text-display-lg font-black text-ink">{formatPrice(price)}</p>
-          <p className="mt-1 text-small text-muted">
-            Prix {REGIONS[priceRegion].label}, TVA incluse
-            {product.markets.length > 1 &&
-              ` · ${product.markets
-                .filter((m) => m !== priceRegion)
-                .map((m) => `${REGIONS[m].label} : ${formatPrice(product.prices[m])}`)
-                .join(", ")}`}
+          <p className="font-display text-display-lg font-black text-ink">
+            {formatPrice(product.price)}
           </p>
-          {!available && (
-            <p className="mt-3 rounded-card bg-sand px-4 py-3 text-small text-charcoal">
-              Ce modèle est vendu en {product.markets.map((m) => REGIONS[m].label).join(" et ")}.{" "}
-              <button
-                type="button"
-                className="font-semibold text-orange-deep underline underline-offset-4"
-                onClick={() => setRegion(product.markets[0])}
-              >
-                Passer en {REGIONS[product.markets[0]].label}
-              </button>
-            </p>
-          )}
+          <p className="mt-1 text-small text-muted">TVA incluse</p>
           <Button className="mt-6 w-full" onClick={onAdd}>
             Ajouter au panier
           </Button>
@@ -206,10 +185,7 @@ export function ProductBuy({ product }: { product: Product }) {
             )}
           </p>
           <ul className="mt-4 space-y-1 text-small text-muted">
-            <li>
-              Garantie : 2 à 3 ans selon le modèle (durée exacte :{" "}
-              <MaybeTbc value={product.warrantyYears} />)
-            </li>
+            <li>Garantie : {product.warrantyYears ?? "2 à 3 ans selon le modèle"}</li>
             <li>Livraison dans une boîte compostable</li>
             <li>Outil de démontage fourni</li>
           </ul>

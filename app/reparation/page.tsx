@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Clock, Hammer, Truck } from "lucide-react";
 import { ImageSlot } from "@/components/ImageSlot";
 import { ModuleIcon } from "@/components/ModuleIcon";
-import { ButtonLink, Container, PageHeader, SectionTitle, Tbc } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, SectionTitle } from "@/components/ui";
 import { tutorials } from "@/content/catalog";
 import { images } from "@/content/images";
 
@@ -57,20 +57,6 @@ export default function ReparationPage() {
             Envoyez-nous votre téléphone avec l&apos;étiquette prépayée. Nous changeons le module et
             vous le renvoyons.
           </p>
-          <dl className="mt-4 space-y-1 text-[0.95rem]">
-            <div className="flex gap-2">
-              <dt className="text-muted">Délai de réparation :</dt>
-              <dd>
-                <Tbc />
-              </dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="text-muted">Tarif hors garantie :</dt>
-              <dd>
-                <Tbc />
-              </dd>
-            </div>
-          </dl>
           <ButtonLink
             href="/aide#contact"
             variant="outline"
@@ -104,9 +90,6 @@ export default function ReparationPage() {
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
-                <p className="mt-4 text-small text-muted">
-                  Vidéo et photos pas à pas : <Tbc />
-                </p>
               </li>
             ))}
           </ul>

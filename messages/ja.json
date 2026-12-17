@@ -1,5 +1,7 @@
 {
-  "meta": { "skip": "本文へ移動" },
+  "meta": {
+    "skip": "本文へ移動"
+  },
   "nav": {
     "gamme": "製品",
     "modularite": "モジュール",
@@ -10,13 +12,11 @@
     "cart": "カート",
     "cartCount": "カート（{count}点）",
     "language": "言語",
-    "region": "地域",
     "menu": "メニューを開く",
     "close": "メニューを閉じる",
     "main": "メインナビゲーション",
     "home": "ZERO ホームへ戻る"
   },
-  "region": { "europe": "ヨーロッパ", "asie": "アジア" },
   "footer": {
     "products": "製品",
     "services": "サービス",

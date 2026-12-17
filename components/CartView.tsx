@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { ButtonLink, Tbc, formatOrTbc } from "./ui";
+import { ButtonLink, formatPriceOrSoon } from "./ui";
 import { formatPrice } from "@/content/products";
 import { useCart } from "@/lib/cart";
 
@@ -55,7 +55,7 @@ export function CartView() {
               </Link>
               {item.detail && <p className="text-small text-muted">{item.detail}</p>}
               <p className="mt-1 text-[0.95rem] text-charcoal">
-                Prix unitaire : {formatOrTbc(item.price)}
+                Prix unitaire : {formatPriceOrSoon(item.price)}
               </p>
             </div>
             <div className="flex items-center gap-4">
@@ -87,7 +87,7 @@ export function CartView() {
                 </button>
               </div>
               <p className="w-24 text-right font-semibold text-ink">
-                {item.price === null ? <Tbc /> : formatPrice(item.price * item.qty)}
+                {item.price === null ? "Prix à venir" : formatPrice(item.price * item.qty)}
               </p>
               <button
                 type="button"
@@ -113,12 +113,6 @@ export function CartView() {
             <dt>Articles</dt>
             <dd>{count}</dd>
           </div>
-          <div className="flex justify-between">
-            <dt>Livraison</dt>
-            <dd>
-              <Tbc />
-            </dd>
-          </div>
           <div className="flex justify-between border-t border-line pt-3 font-display text-display-sm font-bold text-ink">
             <dt>Total TTC</dt>
             <dd data-testid="cart-total">{formatPrice(total)}</dd>
@@ -126,7 +120,7 @@ export function CartView() {
         </dl>
         {hasUnknownPrice && (
           <p className="mt-3 text-small text-muted">
-            Hors articles dont le prix est encore <Tbc />.
+            Hors articles dont le prix est à venir. Frais de livraison indiqués à la commande.
           </p>
         )}
         <ButtonLink href="/commande" className="mt-6 w-full">

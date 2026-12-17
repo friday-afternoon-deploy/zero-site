@@ -12,15 +12,10 @@
     "cart": "Cart",
     "cartCount": "{count, plural, =0 {Cart, empty} one {Cart, # item} other {Cart, # items}}",
     "language": "Language",
-    "region": "Region",
     "menu": "Open menu",
     "close": "Close menu",
     "main": "Main navigation",
     "home": "ZERO, back to home"
-  },
-  "region": {
-    "europe": "Europe",
-    "asie": "Asia"
   },
   "footer": {
     "products": "Products",

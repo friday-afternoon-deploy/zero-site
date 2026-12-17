@@ -1,7 +1,7 @@
 "use client";
 import { Check } from "lucide-react";
 import { useId, useRef, useState } from "react";
-import { Button, DemoNotice, Tbc, cx } from "./ui";
+import { Button, DemoNotice, cx } from "./ui";
 
 const CONDITIONS = [
   { id: "comme-neuf", label: "Comme neuf", hint: "Aucune rayure visible, tout fonctionne." },
@@ -101,11 +101,9 @@ export function TradeInForm() {
           <li className="flex gap-3">
             <Check className="mt-1 shrink-0 text-orange-deep" size={20} aria-hidden />
             <span>
-              <strong>
-                Votre bon d&apos;achat estimé : <Tbc />
-              </strong>
-              . Il est valable sur tout le site ZERO, téléphones, pièces et accessoires. Le montant
-              définitif est confirmé après contrôle du téléphone.
+              <strong>Vous recevez un bon d&apos;achat</strong>, valable sur tout le site ZERO :
+              téléphones, pièces et accessoires. Son montant est confirmé après contrôle du
+              téléphone.
             </span>
           </li>
           <li className="flex gap-3">

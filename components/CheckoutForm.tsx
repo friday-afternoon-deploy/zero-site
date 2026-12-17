@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { Button, ButtonLink, DemoNotice, Tbc, formatOrTbc } from "./ui";
+import { Button, ButtonLink, DemoNotice, formatPriceOrSoon } from "./ui";
 import { formatPrice } from "@/content/products";
 import { useCart } from "@/lib/cart";
 
@@ -112,8 +112,7 @@ export function CheckoutForm() {
         <fieldset>
           <legend className="font-display text-display-sm font-bold text-ink">2. Paiement</legend>
           <p className="mt-3 rounded-card border border-dashed border-line p-5 text-charcoal">
-            Le paiement est désactivé sur ce site de démonstration. Moyens de paiement proposés :{" "}
-            <Tbc />
+            Le paiement est désactivé sur ce site de démonstration.
           </p>
         </fieldset>
       </div>
@@ -130,7 +129,9 @@ export function CheckoutForm() {
               <span>
                 {i.qty} × {i.name}
               </span>
-              <span>{i.price === null ? formatOrTbc(null) : formatPrice(i.price * i.qty)}</span>
+              <span>
+                {i.price === null ? formatPriceOrSoon(null) : formatPrice(i.price * i.qty)}
+              </span>
             </li>
           ))}
         </ul>
@@ -139,7 +140,7 @@ export function CheckoutForm() {
           <span>{formatPrice(total)}</span>
         </p>
         {hasUnknownPrice && (
-          <p className="mt-2 text-small text-muted">Hors articles au prix encore à compléter.</p>
+          <p className="mt-2 text-small text-muted">Hors articles dont le prix est à venir.</p>
         )}
         <Button type="submit" className="mt-6 w-full">
           Valider la commande (démonstration)

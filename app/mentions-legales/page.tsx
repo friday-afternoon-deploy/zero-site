@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, PageHeader, Tbc } from "@/components/ui";
+import { Container, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Mentions légales, confidentialité et cookies",
@@ -16,25 +16,7 @@ export default function LegalPage() {
       <Container className="max-w-3xl py-12">
         <div className="max-w-prose space-y-4 text-charcoal">
           <h2 className={h2.replace("mt-12", "")}>Éditeur du site</h2>
-          <p>
-            Raison sociale : <Tbc />
-          </p>
-          <p>
-            Adresse du siège : <Tbc />
-          </p>
-          <p>
-            Numéro d&apos;immatriculation : <Tbc />
-          </p>
-          <p>
-            Directeur ou directrice de la publication : <Tbc />
-          </p>
-          <p>
-            Contact : <Tbc />
-          </p>
-          <h2 className={h2}>Hébergement</h2>
-          <p>
-            Hébergeur : <Tbc />
-          </p>
+          <p>ZERO ゼロ, smartphones modulables fabriqués au Japon.</p>
           <h2 className={h2}>Site de démonstration</h2>
           <p>
             Ce site est une démonstration. Aucune commande n&apos;est passée, aucun paiement
@@ -44,12 +26,9 @@ export default function LegalPage() {
             Confidentialité
           </h2>
           <p>
-            Le panier, la région et la langue choisies sont enregistrés uniquement dans votre
-            navigateur (stockage local et cookie de langue). Aucune donnée n&apos;est transmise à un
-            serveur dans cette démonstration.
-          </p>
-          <p>
-            Politique complète de protection des données : <Tbc />
+            Le panier et la langue choisie sont enregistrés uniquement dans votre navigateur
+            (stockage local et cookie de langue). Aucune donnée n&apos;est transmise à un serveur
+            dans cette démonstration.
           </p>
           <h2 id="cookies" className={h2}>
             Cookies
@@ -58,14 +37,13 @@ export default function LegalPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>NEXT_LOCALE : langue choisie (1 an).</li>
             <li>
-              zero-cart, zero-region, zero-cookie-consent : panier, région et choix concernant les
-              cookies (stockage local).
+              zero-cart, zero-cookie-consent : panier et choix concernant les cookies (stockage
+              local).
             </li>
           </ul>
           <p>
-            Mesure d&apos;audience : uniquement avec votre accord. Outil utilisé : <Tbc />. Vous
-            pouvez changer d&apos;avis à tout moment avec le lien « Gérer les cookies » en bas de
-            chaque page.
+            Mesure d&apos;audience : uniquement avec votre accord. Vous pouvez changer d&apos;avis à
+            tout moment avec le lien « Gérer les cookies » en bas de chaque page.
           </p>
         </div>
       </Container>

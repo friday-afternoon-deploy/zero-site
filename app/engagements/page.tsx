@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Factory, Leaf, Package, Recycle } from "lucide-react";
 import { ImageSlot } from "@/components/ImageSlot";
 import { Reveal } from "@/components/Reveal";
-import { Container, PageHeader, Tbc } from "@/components/ui";
+import { Container, PageHeader } from "@/components/ui";
 import { images } from "@/content/images";
 
 export const metadata: Metadata = {
@@ -28,7 +28,6 @@ const blocks = [
     eyebrow: "Énergie",
     title: "70 à 80 % d'énergies renouvelables.",
     points: ["Part d'énergies renouvelables dans notre production : 70 à 80 %."],
-    tbc: "Sources d'énergie détaillées (solaire, hydraulique…) :",
   },
   {
     icon: Recycle,
@@ -38,7 +37,6 @@ const blocks = [
       "Coques en composite ou plastique recyclé, cadre en métal brossé recyclé selon les modèles.",
       "Les matériaux neufs proviennent d'une filière contrôlée.",
     ],
-    tbc: "Part de matériaux recyclés par modèle :",
   },
   {
     icon: Package,
@@ -59,7 +57,7 @@ export default function EngagementsPage() {
       </PageHeader>
       <Container className="py-12 lg:py-16">
         <ul className="grid gap-5 md:grid-cols-2">
-          {blocks.map(({ icon: Icon, eyebrow, title, points, tbc }, i) => (
+          {blocks.map(({ icon: Icon, eyebrow, title, points }, i) => (
             <Reveal
               as="li"
               key={eyebrow}
@@ -87,11 +85,6 @@ export default function EngagementsPage() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              {tbc && (
-                <p className="mt-4 text-small">
-                  {tbc} <Tbc />
-                </p>
-              )}
             </Reveal>
           ))}
         </ul>

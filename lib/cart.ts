@@ -7,7 +7,7 @@ export type CartItem = {
   kind: "telephone" | "piece" | "accessoire";
   name: string;
   detail?: string;
-  /** Prix unitaire en euros ; null si le prix est encore à compléter. */
+  /** Prix unitaire en euros ; null si le prix est encore à venir. */
   price: number | null;
   qty: number;
   href: string;

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { TBC } from "@/content/products";
 
 export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
@@ -83,27 +82,6 @@ export function TextLink({ className, ...props }: ComponentProps<typeof Link>) {
       {...props}
     />
   );
-}
-
-/** Donnée inconnue, affichée discrètement. */
-export function Tbc({ children = TBC, className }: { children?: ReactNode; className?: string }) {
-  return (
-    <span
-      className={cx(
-        "rounded-sm bg-sand px-1.5 py-0.5 font-sans text-small font-normal text-muted",
-        className,
-      )}
-      title="Donnée à compléter par l'équipe ZERO"
-    >
-      {children}
-    </span>
-  );
-}
-
-/** Affiche un texte, ou le badge Tbc si la valeur contient [à compléter]. */
-export function MaybeTbc({ value }: { value: string }) {
-  if (value.startsWith("[")) return <Tbc>{value}</Tbc>;
-  return <>{value}</>;
 }
 
 export function PageHeader({
@@ -195,9 +173,9 @@ export function DemoNotice({ children }: { children: ReactNode }) {
   );
 }
 
-/** Prix formaté, ou « [à compléter] » si inconnu. */
-export function formatOrTbc(value: number | null) {
-  if (value === null) return TBC;
+/** Prix formaté, ou « Prix à venir » si le prix n'est pas encore fixé. */
+export function formatPriceOrSoon(value: number | null) {
+  if (value === null) return "Prix à venir";
   return new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency: "EUR",

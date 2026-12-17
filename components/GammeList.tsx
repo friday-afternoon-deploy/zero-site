@@ -2,10 +2,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProductCard } from "./ProductCard";
 import { cx } from "./ui";
-import { AUDIENCES, products, REGIONS, type Audience, type Region } from "@/content/products";
-import { useRegion } from "@/lib/region";
-
-type Market = Region | "toutes";
+import { AUDIENCES, products, type Audience } from "@/content/products";
 
 function Chip({
   active,
@@ -36,9 +33,7 @@ function Chip({
 export function GammeList() {
   const params = useSearchParams();
   const router = useRouter();
-  const { region, setRegion } = useRegion();
   const usage = (params.get("usage") as Audience | null) ?? null;
-  const market: Market = (params.get("marche") as Market | null) ?? region;
 
   const update = (key: string, value: string | null) => {
     const next = new URLSearchParams(params.toString());
@@ -47,9 +42,7 @@ export function GammeList() {
     router.replace(`/gamme${next.size ? `?${next}` : ""}`, { scroll: false });
   };
 
-  const list = products.filter(
-    (p) => (!usage || p.audience === usage) && (market === "toutes" || p.markets.includes(market)),
-  );
+  const list = products.filter((p) => !usage || p.audience === usage);
 
   return (
     <div>
@@ -67,28 +60,6 @@ export function GammeList() {
                 {AUDIENCES[a].label}
               </Chip>
             ))}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend className="text-small font-semibold uppercase tracking-eyebrow text-muted">
-            Marché
-          </legend>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {(["europe", "asie"] as Region[]).map((r) => (
-              <Chip
-                key={r}
-                active={market === r}
-                onClick={() => {
-                  setRegion(r);
-                  update("marche", r);
-                }}
-              >
-                {REGIONS[r].label}
-              </Chip>
-            ))}
-            <Chip active={market === "toutes"} onClick={() => update("marche", "toutes")}>
-              Toutes les régions
-            </Chip>
           </div>
         </fieldset>
       </div>
@@ -109,11 +80,6 @@ export function GammeList() {
           </li>
         ))}
       </ul>
-      {list.length === 0 && (
-        <p className="mt-6 text-charcoal">
-          Aucun modèle pour ce choix dans cette région. Essayez « Toutes les régions ».
-        </p>
-      )}
     </div>
   );
 }

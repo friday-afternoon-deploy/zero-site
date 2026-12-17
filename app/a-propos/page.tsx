@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ImageSlot } from "@/components/ImageSlot";
 import { LogoStacked } from "@/components/Logo";
-import { Container, PageHeader, SectionTitle, Tbc } from "@/components/ui";
+import { Container, PageHeader, SectionTitle } from "@/components/ui";
 import { team } from "@/content/catalog";
 import { images } from "@/content/images";
 
@@ -230,16 +230,17 @@ export default function AboutPage() {
             {team.map((m) => (
               <li key={m.name} className="rounded-card border border-line bg-paper p-6">
                 <div
-                  className="flex aspect-square items-center justify-center rounded-card bg-sand text-center text-small text-muted"
-                  role="img"
-                  aria-label={`Emplacement pour le portrait de ${m.name}`}
+                  className="flex aspect-square items-center justify-center rounded-card bg-sand font-display text-display-lg font-black text-orange-deep"
+                  aria-hidden
                 >
-                  Portrait attendu
+                  {m.name
+                    .split(" ")
+                    .map((w) => w[0])
+                    .slice(0, 2)
+                    .join("")}
                 </div>
                 <h3 className="mt-4 font-display text-display-sm font-bold text-ink">{m.name}</h3>
-                <p className="mt-1 text-[0.95rem]">
-                  <Tbc>{m.role}</Tbc>
-                </p>
+                {m.role && <p className="mt-1 text-[0.95rem] text-charcoal">{m.role}</p>}
               </li>
             ))}
           </ul>

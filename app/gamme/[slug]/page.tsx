@@ -6,9 +6,9 @@ import { Accordion } from "@/components/Accordion";
 import { ModuleIcon } from "@/components/ModuleIcon";
 import { ProductBuy } from "@/components/ProductBuy";
 import { ProductCard } from "@/components/ProductCard";
-import { Container, MaybeTbc, SectionTitle, TextLink } from "@/components/ui";
+import { Container, SectionTitle, TextLink } from "@/components/ui";
 import { MODULE_ORDER, MODULES } from "@/content/catalog";
-import { getProduct, products } from "@/content/products";
+import { formatPrice, getProduct, products } from "@/content/products";
 import { SITE_URL } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,14 +48,13 @@ export default async function ProductPage({ params }: Props) {
     color: product.finishes.map((f) => f.name).join(", "),
     url: `${SITE_URL}/gamme/${product.slug}`,
     countryOfOrigin: "JP",
-    offers: Object.entries(product.prices).map(([market, price]) => ({
+    offers: {
       "@type": "Offer",
-      price,
+      price: product.price,
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
-      areaServed: market === "europe" ? "Europe" : "Asie",
       url: `${SITE_URL}/gamme/${product.slug}`,
-    })),
+    },
   };
 
   return (
@@ -142,8 +141,9 @@ export default async function ProductPage({ params }: Props) {
                     Garantie de 2 à 3 ans
                   </h3>
                   <p className="text-charcoal">
-                    Selon le modèle. Pour le {product.name} :{" "}
-                    <MaybeTbc value={product.warrantyYears} />.
+                    {product.warrantyYears
+                      ? `Selon le modèle. Pour le ${product.name} : ${product.warrantyYears}.`
+                      : "Selon le modèle."}
                   </p>
                 </div>
               </li>
@@ -223,14 +223,14 @@ export default async function ProductPage({ params }: Props) {
               { label: "Design", value: product.design },
               { label: "Finition", value: product.finishes.map((f) => f.name).join(", ") },
               ...product.specs,
-            ].map((s) => (
-              <div key={s.label} className="grid grid-cols-2 gap-4 py-3">
-                <dt className="text-muted">{s.label}</dt>
-                <dd className="text-charcoal">
-                  <MaybeTbc value={s.value} />
-                </dd>
-              </div>
-            ))}
+            ]
+              .filter((s): s is { label: string; value: string } => Boolean(s.value))
+              .map((s) => (
+                <div key={s.label} className="grid grid-cols-2 gap-4 py-3">
+                  <dt className="text-muted">{s.label}</dt>
+                  <dd className="text-charcoal">{s.value}</dd>
+                </div>
+              ))}
           </dl>
         </Container>
       </section>
@@ -273,18 +273,7 @@ export default async function ProductPage({ params }: Props) {
               <tbody>
                 {[
                   ["Usage", (p: typeof product) => p.usage],
-                  [
-                    "Marché",
-                    (p: typeof product) =>
-                      p.markets.map((m) => (m === "europe" ? "Europe" : "Asie")).join(", "),
-                  ],
-                  [
-                    "Prix",
-                    (p: typeof product) =>
-                      Object.entries(p.prices)
-                        .map(([m, v]) => `${v} € (${m === "europe" ? "Europe" : "Asie"})`)
-                        .join(" · "),
-                  ],
+                  ["Prix", (p: typeof product) => formatPrice(p.price)],
                   ["Point fort", (p: typeof product) => p.tagline],
                   ["Finition", (p: typeof product) => p.finishes[0].name],
                   ["Châssis", () => "Châssis unique ZERO"],

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, Container, Tbc } from "@/components/ui";
+import { ButtonLink, Container } from "@/components/ui";
 import Image from "next/image";
 import { images } from "@/content/images";
 
@@ -77,9 +77,6 @@ export default function CleanOceansPage() {
               ゼロ. Elle rappelle qu&apos;un objet peut avoir une seconde vie, comme les modules
               d&apos;un ZERO.
             </p>
-            <p>
-              Date de début du partenariat : <Tbc className="bg-paper/90 text-ink" />
-            </p>
           </div>
         </Container>
       </section>
@@ -100,36 +97,6 @@ export default function CleanOceansPage() {
               </li>
             ))}
           </ol>
-        </Container>
-      </section>
-
-      <section aria-labelledby="figures" className="border-t border-paper/20 py-16 lg:py-24">
-        <Container>
-          <h2 id="figures" className="font-display text-display-lg font-black text-paper">
-            En chiffres
-          </h2>
-          <dl className="mt-10 grid gap-8 md:grid-cols-3">
-            {[
-              ["Plastique marin collecté", "[chiffre à compléter]"],
-              ["Coques fabriquées", "[chiffre à compléter]"],
-              ["Reversés à l'association", "100 % des revenus nets"],
-            ].map(([label, value]) => (
-              <div key={label} className="border-t border-paper/30 pt-6">
-                <dt className="text-ocean-light">{label}</dt>
-                <dd className="mt-2 font-display text-display-md font-black text-paper">
-                  {value.startsWith("[") ? (
-                    <Tbc className="bg-paper/90 text-ink">{value}</Tbc>
-                  ) : (
-                    value
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-10 max-w-prose text-small text-ocean-light">
-            Nous publierons les chiffres de collecte vérifiés par l&apos;association dès qu&apos;ils
-            seront disponibles. Aucun chiffre n&apos;est estimé ou arrondi à notre avantage.
-          </p>
         </Container>
       </section>
     </div>
